@@ -60,7 +60,9 @@ python3 build_files/utils/make_update.py --no-blender
 
 if [[ "$DO_PUSH" == 1 ]]; then
     echo "==> Backing up $BRANCH to origin"
-    git push --force-with-lease origin "$BRANCH" || echo "(push failed, continuing)" >&2
+    # --no-verify skips uploading Git LFS files: GitHub refuses new LFS objects in public forks,
+    # and the only LFS files are Blender's own, which stay available from upstream.
+    git push --no-verify --force-with-lease origin "$BRANCH" || echo "(push failed, continuing)" >&2
 fi
 
 if [[ "$DO_BUILD" == 1 ]]; then
