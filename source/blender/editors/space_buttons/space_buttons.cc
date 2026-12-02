@@ -195,6 +195,7 @@ void ED_buttons_visible_tabs_menu(bContext *C, ui::Layout *layout, void * /*arg*
       "show_properties_texture",
       "show_properties_strip",
       "show_properties_strip_modifier",
+      "show_properties_terminal",
   };
 
   for (StringRefNull item : filter_items) {
@@ -263,6 +264,10 @@ Vector<eSpaceButtons_Context> ED_buttons_tabs_list(const SpaceProperties *sbuts,
   add_tab(BCONTEXT_STRIP);
   add_tab(BCONTEXT_STRIP_MODIFIER);
 
+  add_spacer();
+
+  add_tab(BCONTEXT_TERMINAL);
+
   return tabs;
 }
 
@@ -311,6 +316,8 @@ static const char *buttons_main_region_context_string(const short mainb)
       return "strip_modifier";
     case BCONTEXT_COMPOSITOR:
       return "compositor";
+    case BCONTEXT_TERMINAL:
+      return "terminal";
   }
 
   /* All the cases should be handled. */
@@ -370,7 +377,7 @@ static bool property_search_for_context(const bContext *C, ARegion *region, Spac
 {
   const char *contexts[2] = {buttons_main_region_context_string(sbuts->mainb), nullptr};
 
-  if (sbuts->mainb == BCONTEXT_TOOL) {
+  if (ELEM(sbuts->mainb, BCONTEXT_TOOL, BCONTEXT_TERMINAL)) {
     return false;
   }
 
@@ -383,7 +390,7 @@ static void property_search_move_to_next_tab_with_results(
     SpaceProperties *sbuts, Span<eSpaceButtons_Context> context_tabs_array)
 {
   /* As long as all-tab search in the tool is disabled in the tool context, don't move from it. */
-  if (sbuts->mainb == BCONTEXT_TOOL) {
+  if (ELEM(sbuts->mainb, BCONTEXT_TOOL, BCONTEXT_TERMINAL)) {
     return;
   }
 

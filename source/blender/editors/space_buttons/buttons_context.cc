@@ -651,7 +651,7 @@ static bool buttons_context_path(
     path->len++;
   }
   /* No pinned root, use scene as initial root. */
-  else if (mainb != BCONTEXT_TOOL) {
+  else if (!ELEM(mainb, BCONTEXT_TOOL, BCONTEXT_TERMINAL)) {
     if (ELEM(mainb, BCONTEXT_STRIP, BCONTEXT_STRIP_MODIFIER)) {
       if (!sequencer_scene) {
         return false;
@@ -706,6 +706,7 @@ static bool buttons_context_path(
       found = buttons_context_path_collection(C, path, window);
       break;
     case BCONTEXT_TOOL:
+    case BCONTEXT_TERMINAL:
       found = true;
       break;
     case BCONTEXT_OBJECT:
@@ -979,7 +980,7 @@ int /*eContextResult*/ buttons_context(const bContext *C,
     return CTX_RESULT_MEMBER_NOT_FOUND;
   }
 
-  if (sbuts->mainb == BCONTEXT_TOOL) {
+  if (ELEM(sbuts->mainb, BCONTEXT_TOOL, BCONTEXT_TERMINAL)) {
     return CTX_RESULT_MEMBER_NOT_FOUND;
   }
 
@@ -1299,7 +1300,7 @@ int /*eContextResult*/ buttons_context(const bContext *C,
 static bool buttons_panel_context_poll(const bContext *C, PanelType * /*pt*/)
 {
   SpaceProperties *sbuts = CTX_wm_space_properties(C);
-  return sbuts->mainb != BCONTEXT_TOOL;
+  return !ELEM(sbuts->mainb, BCONTEXT_TOOL, BCONTEXT_TERMINAL);
 }
 
 static void buttons_panel_context_draw(const bContext *C, Panel *panel)

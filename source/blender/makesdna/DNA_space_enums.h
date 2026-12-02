@@ -115,6 +115,8 @@ enum eSpaceButtons_Context : short {
   BCONTEXT_STRIP = 18,
   BCONTEXT_STRIP_MODIFIER = 19,
   BCONTEXT_COMPOSITOR = 20,
+  /** Embedded terminal emulator (drawn by the `bl_terminal` Python module). */
+  BCONTEXT_TERMINAL = 21,
 
   /* Keep last. */
   BCONTEXT_TOT,

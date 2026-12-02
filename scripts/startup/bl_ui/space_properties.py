@@ -32,6 +32,7 @@ tabs_attr_infos = (
     ("show_properties_texture", "Texture", 'TEXTURE'),
     ("show_properties_strip", "Strip", 'SEQ_STRIP'),
     ("show_properties_strip_modifier", "Strip Modifiers", 'SEQ_STRIP_MODIFIER'),
+    ("show_properties_terminal", "Terminal", 'CONSOLE'),
 )
 
 
@@ -52,7 +53,11 @@ class PROPERTIES_HT_header(Header):
 
         layout.separator_spacer()
 
-        if self._search_poll(context.space_data):
+        if view.context == 'TERMINAL':
+            # Terminal controls replace the property search (see `bl_terminal`).
+            import bl_terminal
+            bl_terminal.draw_header(self, context)
+        elif self._search_poll(context.space_data):
             # The following is an ugly attempt to make the search button center-align better visually.
             # A dummy icon is inserted that has to be scaled as the available width changes.
             content_size_est = 160 * ui_scale
